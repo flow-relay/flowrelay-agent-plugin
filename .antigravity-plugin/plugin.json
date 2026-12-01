@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "flow-relay",
   "displayName": "Flow Relay",
-  "version": "1.10.2",
+  "version": "1.10.3",
   "description": "Project context, handoffs, grounded Ask answers, work plans, forecasts and RAID registers from your team's connected tools.",
   "logo": "assets/logo.png",
   "suggestedPrompts": [
