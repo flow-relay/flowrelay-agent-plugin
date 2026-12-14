@@ -23,7 +23,7 @@
     "summaries",
     "mcp"
   ],
-  "icon": "./assets/logo.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://www.flowrelay.it/docs/mcp",
   "supportUrl": "https://www.flowrelay.it/support",
   "privacyPolicyUrl": "https://www.flowrelay.it/privacy",

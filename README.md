@@ -96,6 +96,18 @@ The plugin contains no scripts and runs no local code. Your assistant talks to h
 
 Sign-in uses OAuth 2.1 with the scopes mcp:read, mcp:ai and mcp:write, so grant only what you need. The tools only read your connected engineering and operations tools. The tools that write act on your Flow Relay project plan and register; the one exception is the Discord tool, which posts a message or an artifact to a channel you choose. Every tool carries MCP annotations that say whether it only reads or can change or delete data, so your client can ask before it runs one. Your client stores the OAuth tokens and the plugin stores nothing.
 
+## AI models that write the answers
+
+Some tools pass your request to another AI model, which writes the answer on Flow Relay's servers before your assistant sees it. These are ask_project, the generate_* tools (handoffs, correlation insights, onboarding briefs, architecture briefs, release notes and plan reviews) and plan_whatif. The model receives your question and the project data the tool needs, such as activity events, plan items and earlier artifacts. Every other tool reads or writes data without a model.
+
+Who runs the model depends on the data residency of the project:
+
+- Global projects (the default): Gemini models run by Google, with Claude models run by Anthropic as the fallback.
+- EU projects: models run by Mistral AI on its EU platform, and open models (Qwen, Gemma and DeepSeek weights) run by Scaleway in its EU data centres. Google, Anthropic and China-hosted providers are never used.
+- DeepSeek models run by DeepSeek in China only when a project admin turns that option on for a Global project. It is off by default and is never used for a run that includes meeting transcripts.
+
+Search embeddings are computed by a Qwen embedding model run by Scaleway in the EU. A small sample of finished answers can be scored by a second model on a provider allowed for the project (off by default). Data sent through these APIs is not used to train the providers' models, and Flow Relay does not use your data to train any model. The privacy policy at https://www.flowrelay.it/privacy lists every provider and where it processes data.
+
 ## Privacy, terms and support
 
 - Privacy policy: https://www.flowrelay.it/privacy
